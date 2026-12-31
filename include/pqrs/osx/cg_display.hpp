@@ -15,7 +15,9 @@ namespace pqrs::osx::cg_display {
 
 [[nodiscard]] inline uint32_t online_display_count() noexcept {
   uint32_t display_count = 0;
-  CGGetOnlineDisplayList(0, nullptr, &display_count);
+  CGGetOnlineDisplayList(0,
+                         nullptr,
+                         &display_count);
   return display_count;
 }
 
@@ -23,13 +25,17 @@ namespace pqrs::osx::cg_display {
   auto display_count = online_display_count();
 
   std::vector<CGDirectDisplayID> displays(display_count);
-  CGGetOnlineDisplayList(displays.size(), displays.data(), &display_count);
+  CGGetOnlineDisplayList(displays.size(),
+                         displays.data(),
+                         &display_count);
   return displays;
 }
 
 [[nodiscard]] inline uint32_t active_display_count() noexcept {
   uint32_t display_count = 0;
-  CGGetActiveDisplayList(0, nullptr, &display_count);
+  CGGetActiveDisplayList(0,
+                         nullptr,
+                         &display_count);
   return display_count;
 }
 
@@ -37,7 +43,9 @@ namespace pqrs::osx::cg_display {
   auto display_count = active_display_count();
 
   std::vector<CGDirectDisplayID> displays(display_count);
-  CGGetActiveDisplayList(displays.size(), displays.data(), &display_count);
+  CGGetActiveDisplayList(displays.size(),
+                         displays.data(),
+                         &display_count);
   return displays;
 }
 
